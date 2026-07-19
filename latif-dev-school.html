@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latif Dev School — Formation Bots WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141821;
+    --bg-raised:#1B2029;
+    --ink:#EDEFF4;
+    --ink-dim:#8A93A6;
+    --line:#2A3040;
+    --amber:#F2A544;
+    --blue:#7C9CFF;
+    --mint:#5FD8A6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  ::selection{background:var(--amber);color:#141821;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,24,33,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;letter-spacing:0.02em;display:flex;align-items:center;gap:8px;}
+  .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);}
+  .navlinks{display:flex;gap:28px;font-size:14px;color:var(--ink-dim);}
+  .navlinks a{text-decoration:none;transition:color .2s;}
+  .navlinks a:hover{color:var(--ink);}
+  @media(max-width:640px){.navlinks{display:none;}}
+
+  /* HERO */
+  .hero{padding:88px 0 64px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--mint);
+    display:flex;align-items:center;gap:10px;margin-bottom:24px;
+  }
+  .eyebrow::before{content:'●';font-size:9px;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  h1{
+    font-size:clamp(34px,6vw,56px);
+    font-weight:800;
+    line-height:1.08;
+    letter-spacing:-0.02em;
+    max-width:780px;
+  }
+  h1 .hl{color:var(--amber);}
+  .lede{
+    margin-top:22px;font-size:18px;color:var(--ink-dim);max-width:560px;
+  }
+  .cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;
+    padding:13px 22px;border-radius:6px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s, box-shadow .15s;
+    border:1px solid transparent;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--amber);color:#141821;}
+  .btn-primary:hover{box-shadow:0 8px 24px -8px rgba(242,165,68,0.5);}
+  .btn-ghost{border-color:var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink-dim);}
+
+  /* TERMINAL / CHAT MOCK — signature element */
+  .terminal{
+    margin-top:56px;
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    max-width:640px;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    background:#181C25;
+  }
+  .term-dot{width:10px;height:10px;border-radius:50%;}
+  .term-bar span:nth-child(1){background:#F2545B;}
+  .term-bar span:nth-child(2){background:#F2A544;}
+  .term-bar span:nth-child(3){background:#5FD8A6;}
+  .term-title{margin-left:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);}
+  .term-body{padding:22px 20px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;}
+  .term-line{margin-bottom:14px;opacity:0;animation:appear .5s forwards;}
+  .term-line:nth-child(1){animation-delay:.2s;}
+  .term-line:nth-child(2){animation-delay:.9s;}
+  .term-line:nth-child(3){animation-delay:1.6s;}
+  .term-line:nth-child(4){animation-delay:2.3s;}
+  @keyframes appear{to{opacity:1;}}
+  .prompt{color:var(--mint);}
+  .cmd{color:var(--ink);}
+  .bubble{
+    background:#222836;border-radius:8px;padding:10px 14px;margin-top:6px;
+    color:var(--ink-dim);display:inline-block;
+  }
+  @media(prefers-reduced-motion:reduce){
+    .term-line{animation:none;opacity:1;}
+    .eyebrow::before{animation:none;}
+  }
+
+  /* SECTIONS */
+  section{padding:76px 0;border-top:1px solid var(--line);}
+  .section-head{margin-bottom:44px;}
+  .k{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--blue);margin-bottom:10px;display:block;}
+  h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-0.01em;}
+  .sub{color:var(--ink-dim);margin-top:10px;max-width:560px;}
+
+  /* PROGRAM - command list, mirrors real bot commands */
+  .cmd-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .cmd-row{
+    display:grid;grid-template-columns:140px 1fr;gap:18px;
+    padding:22px 24px;border-bottom:1px solid var(--line);
+  }
+  .cmd-row:last-child{border-bottom:none;}
+  .cmd-row:hover{background:var(--bg-raised);}
+  .cmd-name{font-family:'IBM Plex Mono',monospace;color:var(--amber);font-size:14px;font-weight:600;}
+  .cmd-desc h3{font-size:16px;font-weight:700;margin-bottom:4px;}
+  .cmd-desc p{color:var(--ink-dim);font-size:14.5px;}
+  @media(max-width:600px){.cmd-row{grid-template-columns:1fr;gap:6px;}}
+
+  /* FOR WHO */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr;}}
+  .card{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--bg-raised);}
+  .card .num{font-family:'IBM Plex Mono',monospace;color:var(--mint);font-size:13px;margin-bottom:12px;}
+  .card h3{font-size:16px;margin-bottom:8px;}
+  .card p{color:var(--ink-dim);font-size:14.5px;}
+
+  /* CONTACT */
+  .contact-box{
+    border:1px solid var(--line);border-radius:12px;padding:40px;
+    background:var(--bg-raised);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;
+  }
+  .contact-box h2{margin-bottom:6px;}
+  .links{display:flex;gap:16px;flex-wrap:wrap;}
+  .link-pill{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;
+    border:1px solid var(--line);border-radius:100px;padding:9px 16px;
+    text-decoration:none;color:var(--ink-dim);transition:.2s;
+  }
+  .link-pill:hover{color:var(--ink);border-color:var(--ink-dim);}
+
+  footer{padding:32px 0;color:var(--ink-dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);}
+  footer .mono{color:#555F73;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="brand-dot"></span>latif_dev_school</div>
+    <div class="navlinks">
+      <a href="#programme">Programme</a>
+      <a href="#public">Pour qui</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow mono">FORMATION EN LIGNE — DÉVELOPPEMENT DE BOTS</div>
+    <h1>Apprends à construire des <span class="hl">bots WhatsApp</span> qui tournent vraiment en production.</h1>
+    <p class="lede">Une formation pratique sur Node.js et la librairie Baileys : authentification, commandes dynamiques, modération, et déploiement sur serveur. Pas de théorie abstraite — que du code qui fonctionne.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Rejoindre la formation</a>
+      <a class="btn btn-ghost" href="#programme">Voir le programme</a>
+    </div>
+
+    <div class="terminal" aria-hidden="true">
+      <div class="term-bar">
+        <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+        <span class="term-title">bot.js — pairing en cours</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span> <span class="cmd">node bot.js --pair</span></div>
+        <div class="term-line">✔ Code de pairing généré : <span style="color:var(--amber)">K7X9-QM2P</span></div>
+        <div class="term-line">✔ Connecté à WhatsApp — 3 commandes chargées</div>
+        <div class="term-line"><span class="bubble">Bot : Tapez !menu pour voir les commandes disponibles ✅</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="programme">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="k">$ ls programme/</span>
+      <h2>Ce que tu vas construire</h2>
+      <p class="sub">Chaque module correspond à une brique réelle d'un bot en production — la même architecture utilisée dans mes propres projets.</p>
+    </div>
+    <div class="cmd-list">
+      <div class="cmd-row">
+        <div class="cmd-name">!setup</div>
+        <div class="cmd-desc">
+          <h3>Authentification & connexion</h3>
+          <p>Pairing code, gestion de session, reconnexion automatique avec Baileys.</p>
+        </div>
+      </div>
+      <div class="cmd-row">
+        <div class="cmd-name">!menu</div>
+        <div class="cmd-desc">
+          <h3>Chargement dynamique des commandes</h3>
+          <p>Architecture modulaire : ajouter une commande sans toucher au cœur du bot.</p>
+        </div>
+      </div>
+      <div class="cmd-row">
+        <div class="cmd-name">!ban</div>
+        <div class="cmd-desc">
+          <h3>Modération de groupe</h3>
+          <p>Permissions, rôles admin, commandes de modération sécurisées.</p>
+        </div>
+      </div>
+      <div class="cmd-row">
+        <div class="cmd-name">!deploy</div>
+        <div class="cmd-desc">
+          <h3>Déploiement serveur</h3>
+          <p>Mise en ligne avec pm2, gestion des variables d'environnement, stabilité 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="public">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="k">$ whoami</span>
+      <h2>Pour qui est cette formation</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Débutants motivés</h3>
+        <p>Tu connais les bases de JavaScript et tu veux construire un vrai projet, pas un exercice.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Devs en reconversion</h3>
+        <p>Tu veux un projet concret à montrer : un bot déployé, fonctionnel, avec de vraies commandes.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Freelances</h3>
+        <p>Tu veux proposer des bots WhatsApp à tes clients et as besoin d'une base solide et réutilisable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Prêt à commencer ?</h2>
+        <p class="sub">Écris-moi pour rejoindre la prochaine session.</p>
+      </div>
+      <div class="links">
+        <a class="link-pill" href="https://www.linkedin.com/in/abdoullatif-sawadogo-713a47422?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">LinkedIn</a>
+        <a class="link-pill" href="https://wa.me/22644273737">WhatsApp</a>
+        <a class="link-pill" href="mailto: tifla.sdg.226.226.226@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px;">
+    <span class="mono">latif_dev_school © 2026</span>
+    <span class="mono">Node.js · Baileys · pm2</span>
+  </div>
+</footer>
+
+</body>
+</html>
